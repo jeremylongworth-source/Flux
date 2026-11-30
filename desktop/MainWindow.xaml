@@ -108,6 +108,8 @@
                                 <WrapPanel>
                                     <Button Style="{StaticResource PrimaryButton}" Content="E_xport request" Click="Export"/>
                                     <Button x:Name="CopyRequestButton" Content="Copy exported request path" Click="CopyRequestPath" IsEnabled="False"/>
+                                    <Button x:Name="OpenHandoffButton" Content="Open handoff fol_der" Click="OpenHandoffFolder" IsEnabled="False"
+                                            AutomationProperties.HelpText="Open the folder containing the exported request and its lineage."/>
                                 </WrapPanel>
                             </StackPanel>
                         </ScrollViewer>

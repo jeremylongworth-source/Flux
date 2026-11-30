@@ -28,7 +28,10 @@ additional workflows and command-line examples.
 1. Choose **Open profile** and select [the sample profile](examples/profile.json). Set the source to [the inventory CSV](examples/stock.csv).
 2. In **Review job**, choose **Map to new job** with a fresh destination. Expect **one accepted and one quarantined row**. Use **Show issues** to see why the second row was quarantined.
 3. In **Export to Quantix**, enter source record **1** and a new handoff folder. Because the sample job contains a quarantined row, select **Allow export from a job with quarantined rows**.
-4. Choose **Export request**, then **Copy exported request path**. Paste it into [Quantix](https://github.com/jeremylongworth-source/Quantix) using **Import request**. Expect a **17-item reorder point**.
+4. Choose **Export request**, then **Copy exported request path**. In Quantix, choose **Import copied request**. Expect a **17-item reorder point**.
+
+Use **Open handoff folder** in Flux to find the request and its lineage.
+[Quantix source repository](https://github.com/jeremylongworth-source/Quantix)
 
 ## Run from the command line
 

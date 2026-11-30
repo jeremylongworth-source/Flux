@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Text.Json;
@@ -324,7 +326,7 @@ public partial class MainWindow : Window
     private async void Export(object sender, RoutedEventArgs e) => await Execute(async () =>
     {
         exportedRequest = null;
-        CopyRequestButton.IsEnabled = false;
+        CopyRequestButton.IsEnabled = OpenHandoffButton.IsEnabled = false;
         if (!int.TryParse(Record.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var row) || row < 1)
             throw new InvalidOperationException("Enter a positive source record number.");
         var destination = NewOutputFolder(Handoff.Text, "handoff");
@@ -333,8 +335,8 @@ public partial class MainWindow : Window
         if (AllowQuarantine.IsChecked == true) arguments.Add("--allow-quarantine");
         await Run(arguments.ToArray());
         exportedRequest = Path.Combine(destination, "request.json");
-        CopyRequestButton.IsEnabled = true;
-        Announce($"Quantix request and lineage saved to {destination}. Open request.json in Quantix.");
+        CopyRequestButton.IsEnabled = OpenHandoffButton.IsEnabled = true;
+        Announce($"Quantix request and lineage saved to {destination}. Copy the request path to continue in Quantix.");
     }, "Exporting the Quantix request…");
 
     private void CopyRequestPath(object sender, RoutedEventArgs e)
@@ -349,11 +351,33 @@ public partial class MainWindow : Window
         try
         {
             Clipboard.SetText(exportedRequest!);
-            Announce("Request path copied. Paste it into Quantix's Import request dialog.");
+            Announce("Request path copied. In Quantix, choose Import copied request.");
         }
         catch (System.Runtime.InteropServices.ExternalException)
         {
-            Announce($"Could not copy the path. Open {exportedRequest} in Quantix.");
+            Announce("Could not copy the path. Choose Open handoff folder to find request.json for Quantix.");
+        }
+    }
+
+    private void OpenHandoffFolder(object sender, RoutedEventArgs e)
+    {
+        var folder = Path.GetDirectoryName(exportedRequest);
+        if (!Directory.Exists(folder))
+        {
+            exportedRequest = null;
+            CopyRequestButton.IsEnabled = OpenHandoffButton.IsEnabled = false;
+            Announce("The handoff folder has moved or been removed. Export again to open a new folder.");
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true })?.Dispose();
+            Announce($"Opened handoff folder {folder}.");
+        }
+        catch (Win32Exception)
+        {
+            Announce($"Could not open the handoff folder. In File Explorer, open {folder}.");
         }
     }
 
