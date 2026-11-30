@@ -2,13 +2,19 @@
 
 Map CSV or TSV inventory data with a validated profile. Flux separates accepted and quarantined rows, records how each row was mapped, and exports accepted records as Quantix requests.
 
-## Build and launch on Windows
+## Run from a Windows ZIP
 
-Use the .NET 10 SDK to build. To run the desktop app, install the .NET 10
-Desktop Runtime and Python 3.11 or later. Set `DATABRIDGE_PYTHON` to the full path
-of the Python executable if it is outside your PATH.
+If you received a Windows ZIP, choose **Extract All** and keep the files
+together. Open the extracted folder and launch **DataBridge.Desktop.exe**.
+Follow `Start here.txt` for setup. The app uses Python 3.11 or later.
+ZIPs that omit the .NET runtime require the .NET 10 Desktop Runtime.
 
-From the repository root, run:
+## Build from source
+
+Use the .NET 10 SDK to build. The folder produced by these commands uses
+the .NET 10 Desktop Runtime and Python 3.11 or later.
+
+Run these commands from the repository root.
 
 ```powershell
 dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained false
@@ -17,15 +23,19 @@ dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained fal
 
 Keep the files in the published folder together.
 
-Use **Help (F1)** for an offline quick start. Select **Load example** to open
-the bundled files. Use **Check setup** to diagnose Python or **Choose Python…**
-to select an installed interpreter. The
-[Flux wiki](https://github.com/jeremylongworth-source/Flux/wiki) covers
-additional workflows and command-line examples.
+## Help and examples
+
+Press **F1** to open Help. **Load example** opens the bundled sample.
+Use **Check setup** to check Python or **Choose Python…** to select an
+installed interpreter. Press **F6** to focus the latest status message.
+
+[Setup and troubleshooting](https://github.com/jeremylongworth-source/Flux/wiki/Getting-Started) ·
+[Common use cases](https://github.com/jeremylongworth-source/Flux/wiki/Common-Use-Cases) ·
+[Keyboard and accessibility](https://github.com/jeremylongworth-source/Flux/wiki/Keyboard-and-Accessibility)
 
 ## Try the included example
 
-1. Choose **Open profile** and select [the sample profile](examples/profile.json). Set the source to [the inventory CSV](examples/stock.csv).
+1. In **Help (F1)**, choose **Load example** to open [the mapping profile](examples/profile.json) and [the inventory CSV](examples/stock.csv).
 2. In **Review job**, choose **Map to new job** with a fresh destination. Expect **one accepted and one quarantined row**. Use **Show issues** to see why the second row was quarantined.
 3. In **Export to Quantix**, enter source record **1** and a new handoff folder. Because the sample job contains a quarantined row, select **Allow export from a job with quarantined rows**.
 4. Choose **Export request**, then **Copy exported request path**. In Quantix, choose **Import copied request**. Expect a **17-item reorder point**.
