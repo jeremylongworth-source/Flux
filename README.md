@@ -17,6 +17,10 @@ dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained fal
 
 Keep the files in the published folder together.
 
+Use **Help (F1)** in the desktop app for an offline quick start. The
+[Flux wiki](https://github.com/jeremylongworth-source/Flux/wiki) covers
+additional workflows and command-line examples.
+
 ## Try the included example
 
 1. Choose **Open profile** and select [the sample profile](examples/profile.json). Set the source to [the inventory CSV](examples/stock.csv).

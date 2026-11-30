@@ -13,6 +13,9 @@ namespace DataBridge.Desktop;
 
 public partial class MainWindow : Window
 {
+    private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
+        new HelpWindow { Owner = this }.ShowDialog();
+
     private static readonly JsonSerializerOptions Pretty = new() { WriteIndented = true };
     private JsonObject? profile;
     private Mapping[] mappings = [];
