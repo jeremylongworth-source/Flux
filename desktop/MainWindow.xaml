@@ -67,7 +67,7 @@
                         </DataGrid>
                     </DockPanel>
                 </TabItem>
-                <TabItem Header="_Review job">
+                <TabItem x:Name="ReviewJobTab" Header="_Review job">
                     <DockPanel Margin="18">
                         <WrapPanel DockPanel.Dock="Top">
                             <Button Content="Previe_w" Click="Preview"/>

@@ -12,5 +12,7 @@
   <ItemGroup>
     <None Include="../databridge.py" Link="databridge.py" CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest"/>
+    <None Include="../examples/profile.json;../examples/stock.csv" Link="examples/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

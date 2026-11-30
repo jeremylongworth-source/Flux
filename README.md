@@ -17,7 +17,8 @@ dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained fal
 
 Keep the files in the published folder together.
 
-Use **Help (F1)** in the desktop app for an offline quick start. The
+Use **Help (F1)** for an offline quick start. Select **Load example** to open
+the bundled files from the desktop app. The
 [Flux wiki](https://github.com/jeremylongworth-source/Flux/wiki) covers
 additional workflows and command-line examples.
 

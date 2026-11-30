@@ -13,8 +13,18 @@ namespace DataBridge.Desktop;
 
 public partial class MainWindow : Window
 {
-    private void ShowHelp(object sender, ExecutedRoutedEventArgs e) =>
-        new HelpWindow { Owner = this }.ShowDialog();
+    private async void ShowHelp(object sender, ExecutedRoutedEventArgs e)
+    {
+        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        if (operationRunning)
+        {
+            Announce("Wait for the current operation to finish before loading the example.");
+            Status.Focus();
+            return;
+        }
+
+        await LoadProfileFile(HelpWindow.ExamplePath, HelpWindow.ExampleSourcePath);
+    }
 
     private void FocusStatusOnF6(object sender, KeyEventArgs e)
     {
@@ -86,13 +96,29 @@ public partial class MainWindow : Window
     private async void OpenProfile(object sender, RoutedEventArgs e)
     {
         var picker = new OpenFileDialog { Filter = "JSON profile (*.json)|*.json" };
-        if (picker.ShowDialog(this) != true) return;
+        if (picker.ShowDialog(this) == true) await LoadProfileFile(picker.FileName);
+    }
+
+    private async Task LoadProfileFile(string path, string? exampleSource = null)
+    {
         if (!CanDiscardProfile()) return;
+        var exampleLoaded = false;
         await Execute(async () =>
         {
-            LoadProfile((await Run("inspect-profile", picker.FileName))["profile"]!.AsObject());
+            LoadProfile((await Run("inspect-profile", path))["profile"]!.AsObject());
             savedProfile = appliedJson;
+            if (exampleSource is null) return;
+
+            Source.Text = exampleSource;
+            Job.Clear();
+            Report.Clear();
+            exampleLoaded = true;
         });
+
+        if (!exampleLoaded) return;
+        ReviewJobTab.IsSelected = true;
+        ReviewJobTab.Focus();
+        Announce("Example profile and inventory loaded. Choose Preview to check the rows.");
     }
 
     private void ProfileJsonChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
