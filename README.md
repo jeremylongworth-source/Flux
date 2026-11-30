@@ -1,23 +1,30 @@
 # PMGate Flux
 
-Map local CSV or TSV inventory files to a validated profile. Flux separates accepted and quarantined rows, records lineage, and exports accepted rows as Quantix requests.
+Map CSV or TSV inventory data with a validated profile. Flux separates accepted and quarantined rows, records how each row was mapped, and exports accepted records as Quantix requests.
 
-## Windows desktop
+## Build and launch on Windows
 
-Build from the repository root with the .NET 10 SDK:
+Use the .NET 10 SDK to build. To run the desktop app, install the .NET 10
+Desktop Runtime and Python 3.11 or later. Set `DATABRIDGE_PYTHON` to the full path
+of the Python executable if it is outside your PATH.
+
+From the repository root, run:
 
 ```powershell
 dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained false
 .\desktop\bin\Release\net10.0-windows\publish\DataBridge.Desktop.exe
 ```
 
-Keep the published folder together. The target machine needs the .NET 10
-Desktop Runtime and Python 3.11 or later. Set `DATABRIDGE_PYTHON` if you need
-to select a specific Python executable.
+Keep the files in the published folder together.
 
-Open `examples/profile.json`, select `examples/stock.csv` as the source, and map into a new job folder. Expect one accepted and one quarantined record. In **Export to Quantix**, select source record 1, allow export from the quarantined job, and choose a new handoff folder. Copy the exported request path and use it in Quantix's **Import request** dialog. The reorder point is 17 items.
+## Try the included example
 
-## Command line
+1. Choose **Open profile** and select [the sample profile](examples/profile.json). Set the source to [the inventory CSV](examples/stock.csv).
+2. In **Review job**, choose **Map to new job** with a fresh destination. Expect **one accepted and one quarantined row**. Use **Show issues** to see why the second row was quarantined.
+3. In **Export to Quantix**, enter source record **1** and a new handoff folder. Because the sample job contains a quarantined row, select **Allow export from a job with quarantined rows**.
+4. Choose **Export request**, then **Copy exported request path**. Paste it into [Quantix](https://github.com/jeremylongworth-source/Quantix) using **Import request**. Expect a **17-item reorder point**.
+
+## Run from the command line
 
 ```powershell
 python -B databridge.py map examples/stock.csv examples/profile.json sample-job
@@ -25,18 +32,15 @@ python -B databridge.py verify examples/stock.csv examples/profile.json sample-j
 python -B databridge.py export-calcbench sample-job 1 sample-handoff --allow-quarantine
 ```
 
-Exit code 1 indicates a completed job with quarantined rows. If a map or export is interrupted, inspect the destination and retry with a fresh folder.
+For this sample, `map` and `verify` return exit code `1` because the job contains a quarantined row. After an interrupted map or export, inspect the destination and retry with a fresh folder.
 
-## Tests
-
-Run the tests that use synthetic inputs from a fresh checkout:
+## Run the tests
 
 ```powershell
 python -B -m unittest test_smoke -v
 ```
 
-The public repository includes synthetic examples. The optional archive
-parity checks require separately supplied research fixtures.
+The commands above use the included source or synthetic data. Archive-backed test fixtures are maintained separately.
 
 ## License
 
