@@ -13,7 +13,7 @@ public partial class MainWindow : Window
 {
     private async void ShowHelp(object sender, ExecutedRoutedEventArgs e)
     {
-        if (new HelpWindow { Owner = this }.ShowDialog() != true) return;
+        if (new HelpWindow(canChangePython: !operationRunning) { Owner = this }.ShowDialog() != true) return;
         if (operationRunning)
         {
             Announce("Wait for the current operation to finish before loading the example.");
