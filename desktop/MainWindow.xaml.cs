@@ -1,7 +1,5 @@
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows;
@@ -396,26 +394,12 @@ public partial class MainWindow : Window
 
     private static async Task<JsonObject> Run(params string[] arguments)
     {
-        var script = Path.Combine(AppContext.BaseDirectory, "databridge.py");
-        if (!File.Exists(script))
-            throw new InvalidOperationException("Flux cannot find databridge.py. Restore or re-extract the full published folder, then reopen Flux.");
-
-        var start = new ProcessStartInfo
-        {
-            FileName = Environment.GetEnvironmentVariable("DATABRIDGE_PYTHON") ?? "python",
-            UseShellExecute = false, CreateNoWindow = true,
-            RedirectStandardOutput = true, RedirectStandardError = true,
-            StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8
-        };
-        start.Environment["PYTHONIOENCODING"] = "utf-8";
+        var script = PythonRuntime.FindEngine();
+        var start = PythonRuntime.CreateStartInfo();
         start.ArgumentList.Add("-B");
         start.ArgumentList.Add(script);
         foreach (var argument in arguments) start.ArgumentList.Add(argument);
-        Process process;
-        try { process = Process.Start(start) ?? throw new InvalidOperationException("Could not start Python."); }
-        catch (System.ComponentModel.Win32Exception error)
-        { throw new InvalidOperationException("Install Python or set DATABRIDGE_PYTHON to its executable.", error); }
-        using (process)
+        using (var process = PythonRuntime.Start(start))
         {
             var output = process.StandardOutput.ReadToEndAsync();
             var errors = process.StandardError.ReadToEndAsync();

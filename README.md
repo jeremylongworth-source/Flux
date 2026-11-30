@@ -18,7 +18,7 @@ dotnet publish desktop/DataBridge.Desktop.csproj -c Release --self-contained fal
 Keep the files in the published folder together.
 
 Use **Help (F1)** for an offline quick start. Select **Load example** to open
-the bundled files from the desktop app. The
+the bundled files, or **Check setup** to check Python and the bundled engine. The
 [Flux wiki](https://github.com/jeremylongworth-source/Flux/wiki) covers
 additional workflows and command-line examples.
 
