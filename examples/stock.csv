@@ -1,0 +1,3 @@
+item_id,warehouse,demand,demand_time,lead,lead_time,safety_stock,demand_unit,stock_unit,demand_basis,rounding,last_count,note
+0007,TEST,5,day,3,day,2,item,item,representative,ceiling,,
+0008,TEST,5,day,3,day,,item,item,representative,ceiling,,
