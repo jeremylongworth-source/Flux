@@ -10,13 +10,13 @@
     <SolidColorBrush x:Key="InputLine" Color="#8398A8"/>
     <SolidColorBrush x:Key="Masthead" Color="#12283B"/>
     <SolidColorBrush x:Key="MastheadInk" Color="#F6FAFC"/>
-    <SolidColorBrush x:Key="Accent" Color="#006E68"/>
+    <SolidColorBrush x:Key="Accent" Color="#4338CA"/>
     <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="AccentHover" Color="#005850"/>
-    <SolidColorBrush x:Key="AccentWash" Color="#E1F2F0"/>
-    <SolidColorBrush x:Key="SelectedTab" Color="#E1F2F0"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#3730A3"/>
+    <SolidColorBrush x:Key="AccentWash" Color="#EEF2FF"/>
+    <SolidColorBrush x:Key="SelectedTab" Color="#C7D2FE"/>
     <SolidColorBrush x:Key="SelectedTabText" Color="#14283A"/>
-    <SolidColorBrush x:Key="Focus" Color="#008A83"/>
+    <SolidColorBrush x:Key="Focus" Color="#4338CA"/>
 
     <DrawingImage x:Key="PMGateMark">
         <DrawingImage.Drawing>
@@ -28,13 +28,16 @@
         </DrawingImage.Drawing>
     </DrawingImage>
 
+    <BitmapImage x:Key="FluxMark"
+                 UriSource="pack://application:,,,/Assets/flux-64.png"/>
+
     <Style TargetType="Window" x:Key="ProductWindow">
         <Setter Property="Background" Value="{DynamicResource Canvas}"/>
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="UseLayoutRounding" Value="True"/>
-        <Setter Property="Icon" Value="{StaticResource PMGateMark}"/>
+        <Setter Property="Icon" Value="pack://application:,,,/Assets/flux.ico"/>
     </Style>
 
     <Style x:Key="Card" TargetType="Border">

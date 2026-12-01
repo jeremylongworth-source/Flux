@@ -10,6 +10,6 @@ Use the repository's [Security tab](https://github.com/jeremylongworth-source/Fl
 
 ## Product-specific risks
 
-Treat inventory CSV/TSV files, mapping profiles, quarantined records and exported requests as untrusted input. Use synthetic data when reporting parsing, validation, quarantine or lineage defects.
+Treat inventory CSV/TSV files, mapping profiles, excluded-record artifacts and exported requests as untrusted input. Use synthetic data when reporting parsing, record validation, exclusion or lineage defects.
 
 Use only systems and data you are authorized to test. A security report should include a sanitized reproduction, impact and affected version once a private channel is established.

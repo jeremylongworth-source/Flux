@@ -248,7 +248,7 @@ public partial class MainWindow : Window
             var result = await Run(verb, source, path, target);
             Report.Text = result.ToJsonString(Pretty);
             var outcome = verb == "map" ? $"Job saved to {target}." : $"{verb} complete.";
-            Announce($"{outcome} Accepted {result["accepted_rows"]}; quarantined {result["quarantined_rows"]}.");
+            Announce($"{outcome} Accepted: {result["accepted_rows"]}. Excluded: {result["quarantined_rows"]}.");
         });
     }, verb switch
     {
@@ -300,6 +300,13 @@ public partial class MainWindow : Window
     private async Task ShowRows(string name) => await Execute(async () =>
     {
         Report.Clear();
+        var displayName = name switch
+        {
+            "accepted.jsonl" => "accepted records",
+            "quarantine.jsonl" => "excluded records",
+            "issues.jsonl" => "validation issues",
+            _ => name
+        };
         if (!int.TryParse(FirstOutputRecord.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var first) || first < 1)
             throw new InvalidOperationException("Enter a positive first output record number.");
         var job = Absolute(Job.Text, "a job directory");
@@ -312,7 +319,7 @@ public partial class MainWindow : Window
         Report.Text = string.Join(Environment.NewLine, rows);
         if (rows.Count == 0)
         {
-            Announce($"No records in {name} at or after position {first}.");
+            Announce($"No {displayName} at or after position {first}.");
             return;
         }
         var last = (long)first + rows.Count - 1;
@@ -320,7 +327,7 @@ public partial class MainWindow : Window
         PreviousPage.IsEnabled = first > 1;
         NextPage.IsEnabled = rows.Count == ReviewPageSize && last < int.MaxValue && await reader.ReadLineAsync() is not null;
         var next = NextPage.IsEnabled ? $" Select Next page to continue from record {last + 1}." : "";
-        Announce($"Showing records {first}–{last} from {name}.{next} Use Verify job to check artifacts against source and profile.");
+        Announce($"Showing records {first}–{last} from {displayName}.{next} Use Verify job to check artifacts against source and profile.");
     });
 
     private async void Export(object sender, RoutedEventArgs e) => await Execute(async () =>
@@ -399,7 +406,16 @@ public partial class MainWindow : Window
 
     private void Announce(string message)
     {
-        Status.Text = message;
+        Status.Text = message switch
+        {
+            "QUARANTINE_REQUIRES_OPT_IN" =>
+                "This job contains excluded records. Confirm partial export to continue.",
+            "INCONSISTENT_JOB_METADATA" =>
+                "Job details do not match its output records. Verify the job before exporting.",
+            "ACCEPTED_RECORD_NOT_FOUND" =>
+                "The selected source record is not an accepted record.",
+            _ => message
+        };
         UIElementAutomationPeer.CreatePeerForElement(Status)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 

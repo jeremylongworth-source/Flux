@@ -1,0 +1,78 @@
+{
+  "product": "PMGate Flux",
+  "collection": "FLX-BRAND-001 / FLX-010",
+  "capture_date": "2026-12-01",
+  "provenance": "Owner-supplied authentic desktop captures from the locally built branding/flux-v1 working tree. Exact build commit not established; baseline commit is not the capture commit.",
+  "baseline_commit": "175dd5287389601704a47ebab2d4feda1c1f1834",
+  "dataset": "Bundled synthetic inventory example",
+  "processing": "Decode supplied WebP and encode PNG. Pixel equality verified against decoded source. No cropping, resizing, retouching or generated content.",
+  "publication_note": "Local development paths and job timestamps are visible. Owner review and publication approval remain required.",
+  "files": [
+    {
+      "path": "assets/branding/flux/screenshots/01-mapping-profile.png",
+      "title": "Validated inventory mapping profile",
+      "description": "Profile validation status and populated mapping grid.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 447427,
+      "sha256": "abb3fabca4245e498a67ad4aac15aa83c42e7261f3e8050954a3f7c917fd97ec",
+      "source_format": "WebP",
+      "source_sha256": "d06b34b0cfe061364cc9e6eb3eb9aa3392abf17a4013f2b637c55d5712c3cea5"
+    },
+    {
+      "path": "assets/branding/flux/screenshots/02-mapping-results.png",
+      "title": "Mapping job summary",
+      "description": "Saved job manifest with source, accepted and excluded counts and output digests.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 714054,
+      "sha256": "19c050ad15074e2fd73eb805c1fe2239f82ed0ca3a99ea66b9064fc808de1c66",
+      "source_format": "WebP",
+      "source_sha256": "e12bd7912c5876dc9a89df9fa4b93a3a89ea2a6d58b9f51d7ee176fc499e81ed"
+    },
+    {
+      "path": "assets/branding/flux/screenshots/03-accepted-records.png",
+      "title": "Accepted inventory record",
+      "description": "Item 0007, warehouse TEST, demand 5, lead 3 days, safety stock 2 and source record 1.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 631263,
+      "sha256": "6b6e99aac7d8dd3f246e6de781e617c72914b151da1e690742816731e0251218",
+      "source_format": "WebP",
+      "source_sha256": "f80250992b6bd4e02aa560826685edad89c03b4fbbf21df980dbf01f21d63d86"
+    },
+    {
+      "path": "assets/branding/flux/screenshots/04-validation-issues.png",
+      "title": "Data validation issue",
+      "description": "REQUIRED_VALUE diagnostic for safety_stock, source record 2, line 3.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 449434,
+      "sha256": "075486e76a5de3f88f043376613890d950213f1210fea0369cd67dad6c6460ba",
+      "source_format": "WebP",
+      "source_sha256": "ed7420a066b19cce1a51e2b195b6f53e8870339c443023b5c63511810d3f1c62"
+    },
+    {
+      "path": "assets/branding/flux/screenshots/05-quantix-export.png",
+      "title": "Successful Quantix export",
+      "description": "Source record 1 exported with partial export confirmation and successful request and lineage status.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 489379,
+      "sha256": "2d45366895a0150da181bf3ca424837928f6ec6b39ad7b6bc6398947ef37fba8",
+      "source_format": "WebP",
+      "source_sha256": "8e74b3a86f8db89baa9274ef507aeb2b37c6913ab6acba92c774d8a0940e6f7c"
+    },
+    {
+      "path": "assets/branding/flux/screenshots/06-verified-job.png",
+      "title": "Verified mapping job",
+      "description": "Successful replay status: one accepted and one excluded record.",
+      "width": 1940,
+      "height": 1354,
+      "bytes": 694352,
+      "sha256": "6360136c82cb74b0621ecd3608ebcd6529201a939a1184a5bedd8ae98fde83c8",
+      "source_format": "WebP",
+      "source_sha256": "6c9757346049c4c7c221e8990c5564e9f1869c0a539f257101e0ccedc081ff62"
+    }
+  ]
+}

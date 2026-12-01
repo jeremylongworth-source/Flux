@@ -1,0 +1,179 @@
+name: Flux CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-regression:
+    name: Windows / Python ${{ matrix.python-version }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - name: Checkout Flux
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Checkout reviewed Quantix dependency
+        uses: actions/checkout@v6
+        with:
+          repository: jeremylongworth-source/Quantix
+          ref: d4c7c9e5b7f9a3c9078204844134daec7699d6a5
+          path: .ci/quantix
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run Flux regression and Quantix interoperability
+        shell: pwsh
+        run: |
+          $expected = 'd4c7c9e5b7f9a3c9078204844134daec7699d6a5'
+          $actual = git -C .ci/quantix rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -cne $expected) {
+            throw 'Quantix dependency commit mismatch'
+          }
+          $engine = Join-Path $env:GITHUB_WORKSPACE '.ci/quantix/calcbench.py'
+          if (-not (Test-Path -LiteralPath $engine -PathType Leaf)) {
+            throw 'Quantix engine not found'
+          }
+          $env:DATABRIDGE_SMOKE_CALCBENCH = $engine
+          python --version
+          python -B -m unittest test_smoke test_flux_integrity -v
+          if ($LASTEXITCODE -ne 0) { throw 'Flux regression failed' }
+
+  desktop-build:
+    name: Windows / .NET 10 desktop
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Flux
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Configure .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Select .NET 10 SDK
+        shell: pwsh
+        run: |
+          $sdk = dotnet --list-sdks |
+            Where-Object { $_ -match '^10[.]0[.][0-9]+ [[]' } |
+            Select-Object -Last 1
+          if (-not $sdk) { throw '.NET 10 SDK not found' }
+          $version = ($sdk -split ' ')[0]
+          @{ sdk = @{ version = $version; rollForward = 'disable' } } |
+            ConvertTo-Json -Depth 3 |
+            Set-Content global.json -Encoding utf8NoBOM
+          dotnet --version
+
+      - name: Restore desktop dependencies
+        run: dotnet restore desktop/DataBridge.Desktop.csproj
+
+      - name: Publish desktop application
+        run: >
+          dotnet publish desktop/DataBridge.Desktop.csproj
+          -c Release --self-contained false --no-restore -o publish
+
+      - name: Validate published files and example workflow
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          import hashlib
+          import json
+          import subprocess
+          import sys
+          import tempfile
+
+          publish = Path('publish').resolve()
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit('FAIL: ' + message)
+              print('PASS:', message)
+
+          for name in (
+              'DataBridge.Desktop.exe',
+              'DataBridge.Desktop.dll',
+              'DataBridge.Desktop.deps.json',
+              'DataBridge.Desktop.runtimeconfig.json',
+              'databridge.py',
+              'examples/profile.json',
+              'examples/stock.csv',
+          ):
+              require((publish / name).is_file(), 'Published file: ' + name)
+
+          for name in ('databridge.py', 'examples/profile.json', 'examples/stock.csv'):
+              require((publish / name).read_bytes() == Path(name).read_bytes(),
+                      'Published bytes match source: ' + name)
+
+          engine = publish / 'databridge.py'
+          source = publish / 'examples/stock.csv'
+          profile = publish / 'examples/profile.json'
+
+          def run(expected, *args):
+              result = subprocess.run(
+                  [sys.executable, '-B', str(engine), *map(str, args)],
+                  capture_output=True, timeout=30,
+              )
+              require(result.returncode == expected,
+                      f'{args[0]} exit {expected}; actual {result.returncode}; '
+                      f'{result.stdout!r} {result.stderr!r}' if result.returncode != expected
+                      else f'{args[0]} exit {expected}')
+              return result.stdout
+
+          with tempfile.TemporaryDirectory(prefix='flux-ci-') as folder:
+              job = Path(folder) / 'job'
+              handoff = Path(folder) / 'handoff'
+              inspected = json.loads(run(0, 'inspect-profile', profile))
+              require(inspected['status'] == 'valid', 'Published profile valid')
+              mapped = run(1, 'map', source, profile, job)
+              manifest = json.loads(mapped)
+              require((manifest['source_rows'], manifest['accepted_rows'],
+                       manifest['quarantined_rows']) == (2, 1, 1), 'Example record counts')
+              require(manifest['profile_sha256'] == inspected['profile_sha256'],
+                      'Profile digest matches')
+              require(mapped == run(1, 'verify', source, profile, job), 'Published replay matches')
+              for name, digest in manifest['outputs'].items():
+                  require(hashlib.sha256((job / name).read_bytes()).hexdigest() == digest,
+                          'Output digest matches: ' + name)
+              run(2, 'export-calcbench', job, 1, handoff)
+              require(not handoff.exists(), 'Partial export requires confirmation')
+              run(0, 'export-calcbench', job, 1, handoff, '--allow-quarantine')
+              request_bytes = (handoff / 'request.json').read_bytes()
+              request = json.loads(request_bytes)
+              lineage = json.loads((handoff / 'lineage.json').read_bytes())
+              require(request['method'] == 'inventory.reorder-point.simple'
+                      and request['method_version'] == '1.0.0-draft'
+                      and request['schema_version'] == '0.2.0', 'Quantix request contract')
+              inputs = request['inputs']
+              require((inputs['item_scope'], inputs['demand'], inputs['lead'],
+                       inputs['safety_stock']) == ('0007/TEST', '5', '3', '2'),
+                      'Published example request inputs')
+              require(lineage['request_sha256'] == hashlib.sha256(request_bytes).hexdigest(),
+                      'Request digest matches lineage')
+              require(lineage['execution_allowed'] is False, 'No operational execution authorization')
+          '@ | python -B -X utf8 -
+          if ($LASTEXITCODE -ne 0) { throw 'Published application validation failed' }
