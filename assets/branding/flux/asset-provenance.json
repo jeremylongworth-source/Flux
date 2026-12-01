@@ -1,0 +1,215 @@
+{
+  "product": "PMGate Flux",
+  "concept": "Traceable Pathways",
+  "asset_version": "1.0",
+  "created": "2026-12-01",
+  "approval": "Concept B direction approved; production asset inspection and publication authorization pending",
+  "palette": {
+    "primary": "#4338CA",
+    "secondary": "#C7D2FE",
+    "dark": "#0B0F14",
+    "light": "#F8FAFC",
+    "quarantine": "#FBBF24"
+  },
+  "tagline": "Transform data. Preserve trust.",
+  "supporting_message": "Explicit mappings. Validated records. Traceable lineage.",
+  "font": "Inter outlined glyphs; no font files included",
+  "generator": "Original vector geometry; fontTools SVGPathPen; CairoSVG; Pillow",
+  "files": [
+    {
+      "path": "assets/branding/flux/README.md",
+      "bytes": 2190,
+      "sha256": "8602cab969876b0366af8a352e6b63d89f5ba8baf904f9dce9a611221b28a6f6"
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-128.png",
+      "bytes": 5128,
+      "sha256": "2aeb1f4fc3dcdecba6fa3cc0d6bfaf1fdb12b1ed879e7388b9c67be5d2b77b48",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-16.png",
+      "bytes": 676,
+      "sha256": "63249dff805810cf3c01388f2f3dd4a0cccf70e7d6989e5a3b3fb99404549a20",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-24.png",
+      "bytes": 940,
+      "sha256": "9ef3aa1a2728ed85a3ca4eef4c342b01a9fa64ac992b04ed72dda6ab553b1f79",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-256.png",
+      "bytes": 10628,
+      "sha256": "b5ee25d803d711385cc073fa81488074388adf7fb5ee4f22fb808b93c3e1ea1b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-32.png",
+      "bytes": 1306,
+      "sha256": "0597585c0d030e2c1143a7b1d7a366bb48e7bd791f4883f5b7345528671ae278",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "assets/branding/flux/icons/flux-48.png",
+      "bytes": 1946,
+      "sha256": "bbbb4fa906797e87c102628e27aeec149976fe7546905176a8bca4e142d0adda",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-horizontal-dark.png",
+      "bytes": 16144,
+      "sha256": "87761f7b433111bed642b508686a99dd05a66f91c758f70c84422432c4bfadfc",
+      "width": 1040,
+      "height": 312
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-horizontal-dark.svg",
+      "bytes": 2736,
+      "sha256": "11c4ba6295f4a71638426d51ab9f4602eedbd9621be3a64f17da01447d631961",
+      "width": 520,
+      "height": 156
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-horizontal-light.png",
+      "bytes": 16356,
+      "sha256": "fe168346791bd36922c861bc651ba407254e9b21c1a37bc3a2908b19f3d51b86",
+      "width": 1040,
+      "height": 312
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-horizontal-light.svg",
+      "bytes": 2737,
+      "sha256": "260b53d2fc507aac0918b2263b89b70838b8df74905048b178454ac2dbfe21e2",
+      "width": 520,
+      "height": 156
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-stacked-dark.png",
+      "bytes": 17674,
+      "sha256": "57f85143dbfe1f7003fa29da81c1f82fde6fb88bc6d348edccb5597247141363",
+      "width": 600,
+      "height": 620
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-stacked-dark.svg",
+      "bytes": 2737,
+      "sha256": "39a50a0ccaa0b211c7e5ec73673adf73408ece5df9808bb6ab62132cc8df0f3d",
+      "width": 300,
+      "height": 310
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-stacked-light.png",
+      "bytes": 18002,
+      "sha256": "3892110b2d4cf51b09b5c92365f73a058287f354048f4dfd91eff910a3675a61",
+      "width": 600,
+      "height": 620
+    },
+    {
+      "path": "assets/branding/flux/lockups/flux-stacked-light.svg",
+      "bytes": 2738,
+      "sha256": "17e9f21359da9f84774dcffdd61bc518b4b104dae0b0f258fe0b3e9bbd27af0e",
+      "width": 300,
+      "height": 310
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-mono-dark.png",
+      "bytes": 7941,
+      "sha256": "81b0756d9765ba2205802aabc9d2a67797341a7fd8529e1236f0bdb6c5106b35",
+      "width": 528,
+      "height": 528
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-mono-dark.svg",
+      "bytes": 524,
+      "sha256": "b65f3f77327de22680c2d604e9c94c85e2cb18598de3f0c84a0a0f64fd1926a6",
+      "width": 88,
+      "height": 88
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-mono-light.png",
+      "bytes": 7375,
+      "sha256": "e16a13e25b53a462a6b605d4c15501e4754c63a4a88378352775860dd7f8db30",
+      "width": 528,
+      "height": 528
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-mono-light.svg",
+      "bytes": 525,
+      "sha256": "d42f37b261646b5614fff6a2ded082be90ddfc72e97c8ee67192536e3ca2c9c1",
+      "width": 88,
+      "height": 88
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-symbol.png",
+      "bytes": 13777,
+      "sha256": "7cb85549c666762a741a3467388cfd93e4841dbd130d657c1d40df5138e7afc5",
+      "width": 528,
+      "height": 528
+    },
+    {
+      "path": "assets/branding/flux/marks/flux-symbol.svg",
+      "bytes": 590,
+      "sha256": "450888494dfd82f8b7576fdc98e2a4bdca35c0ddc2e08186081037934ba01fb4",
+      "width": 88,
+      "height": 88
+    },
+    {
+      "path": "assets/branding/flux/promotion/flux-readme-1280x320.png",
+      "bytes": 39204,
+      "sha256": "d6d444806fbb9beda5e6a7dede45635f86faa318e910b8447d392357c03a93dd",
+      "width": 1280,
+      "height": 320
+    },
+    {
+      "path": "assets/branding/flux/promotion/flux-readme-1280x320.svg",
+      "bytes": 25908,
+      "sha256": "c0ec08c9247877e1278bee0fa761f881e1cd0554f4151c3e2f1c9f129cc2f6ad",
+      "width": 1280,
+      "height": 320
+    },
+    {
+      "path": "assets/branding/flux/promotion/flux-social-1280x640.png",
+      "bytes": 55655,
+      "sha256": "aaabb1fb3ed046b8f6d25ba36ed0e49174bc228679a770ff6bab1a343d4a5ba5",
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "assets/branding/flux/promotion/flux-social-1280x640.svg",
+      "bytes": 26040,
+      "sha256": "a978ed8bcd8f3a53da2065e446dae3ba4f5e929d80a67944de05f462a0b80fb2",
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "desktop/Assets/flux-64.png",
+      "bytes": 2619,
+      "sha256": "d4d77d4473ec4462f7d154d52fda9f42637aeb67745792b1a1cf07e21eb86c69",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "desktop/Assets/flux.ico",
+      "bytes": 23361,
+      "sha256": "2d3144fd1638b6ffc8a00cfc3bfd1958c2a3b3e442add967ec8fe0891b7ecdf4",
+      "frames": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    }
+  ],
+  "manifest_note": "Hashes cover all other package files; manifest does not hash itself."
+}

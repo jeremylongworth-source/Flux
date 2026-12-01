@@ -224,13 +224,39 @@ def export_calcbench(job, record, allow_quarantine):
             or not isinstance(manifest["outputs"], dict)
             or set(manifest["outputs"]) != {"accepted.jsonl", "quarantine.jsonl", "issues.jsonl"}):
         raise ValueError("INCOMPATIBLE_JOB")
-    if status == "complete_with_quarantine" and not allow_quarantine:
-        raise ValueError("QUARANTINE_REQUIRES_OPT_IN")
     outputs = {}
     for name, digest in manifest["outputs"].items():
         outputs[name] = read_bounded(job / name, 16 * 1048576)
         if sha(outputs[name]) != digest:
             raise ValueError(f"OUTPUT_DIGEST_MISMATCH:{name}")
+
+    accepted_count = sum(
+        bool(line) for line in outputs["accepted.jsonl"].split(b"\n")
+    )
+    excluded_count = sum(
+        bool(line) for line in outputs["quarantine.jsonl"].split(b"\n")
+    )
+
+    expected_counts = {
+        "accepted_rows": accepted_count,
+        "quarantined_rows": excluded_count,
+        "source_rows": accepted_count + excluded_count
+    }
+
+    for field, expected in expected_counts.items():
+        actual = manifest.get(field)
+        if type(actual) is not int or actual != expected:
+            raise ValueError("INCONSISTENT_JOB_METADATA")
+
+    expected_status = (
+        "complete_with_quarantine" if excluded_count else "complete"
+    )
+
+    if status != expected_status:
+        raise ValueError("INCONSISTENT_JOB_METADATA")
+
+    if excluded_count and not allow_quarantine:
+        raise ValueError("QUARANTINE_REQUIRES_OPT_IN")
     for line in outputs["accepted.jsonl"].split(b"\n"):
         if not line:
             continue

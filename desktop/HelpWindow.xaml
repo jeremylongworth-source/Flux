@@ -27,7 +27,7 @@
                     <TextBlock Text="Try the included example" FontWeight="SemiBold" Margin="0,0,0,8"
                                AutomationProperties.HeadingLevel="Level1"/>
                     <TextBlock Text="Load the example profile and inventory CSV. In Review job, choose Preview, or select a new job folder and choose Map to new job." TextWrapping="Wrap" Margin="0,0,0,8"/>
-                    <TextBlock Text="Expect one accepted and one quarantined row. Choose Show issues to see why the second row was quarantined." TextWrapping="Wrap" Margin="0,0,0,16"/>
+                    <TextBlock Text="Expect one accepted and one excluded row. Choose Show issues to see why the second row was excluded." TextWrapping="Wrap" Margin="0,0,0,16"/>
                     <TextBlock Text="Keyboard controls" FontWeight="SemiBold" Margin="0,0,0,8"
                                AutomationProperties.HeadingLevel="Level1"/>
                     <TextBlock Text="Use Tab and Shift+Tab to move between controls. Use the arrow keys to move within a tab strip or list. Press Space to activate a focused button or toggle a checkbox. Press Esc to close Help. In the main window, press F6 to focus the latest status message."
